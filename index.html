@@ -4,162 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elizabeth Nanjala portfolio</title>
-<meta name="claude:search" content="A modern personal portfolio website for a full stack developer. Visitors see a photo and intro on the home screen, then read about the developer, browse featured projects, skills by layer, a contact form and social links. It has a deep emerald green look with lime accents, like a professional developer landing page or online resume.">
+<meta name="claude:search" content="A modern personal portfolio website for a full stack developer. Visitors see a photo, intro and featured projects on the home page, with separate pages for about, projects, skills, and contact with social links. It has a deep emerald green look with lime accents, like a professional developer landing page or online resume.">
 <meta name="description" content="Elizabeth Nanjala, full stack developer. Projects, skills and contact.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--bg:#0b3b2c;--deep:#082d22;--card:#104a37;--line:#1f6049;--ink:#f3faf6;--mute:#b3d3c4;--mint:#7ee2b8;--lime:#c8f169}
-:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-a{color:var(--mint)}
-img,svg{max-width:100%}
-h1,h2,h3{line-height:1.08;margin:0}
-h2{font-size:clamp(32px,4.4vw,48px);font-weight:800;letter-spacing:-.02em}
-h3{font-size:20px;font-weight:700}
-p{margin:0}
-.band{padding-block:clamp(56px,8vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-.kicker{color:var(--lime);font-weight:700;font-size:16px;margin-bottom:10px}
-.lede{color:var(--mute);max-width:62ch;margin-top:14px}
-.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
-:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:6px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{font-size:14px;padding:5px 12px;border-radius:99px;background:var(--deep);border:1px solid var(--line)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--card);font:inherit;font-weight:700;cursor:pointer}
-.btn.main{background:var(--lime);color:#0a2a1f;border-color:var(--lime)}
-.btn:hover{filter:brightness(1.08)}
-.sample{font-size:13px;color:var(--mute);margin-top:20px}
-
-nav{position:sticky;top:0;z-index:5;background:rgba(11,59,44,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);max-width:none}
-.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:800;font-size:18px;flex:none}
-.logo span{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--lime);color:#0a2a1f;font-weight:800;font-size:15px}
-.links{display:flex;gap:2px;margin-left:auto;overflow-x:auto}
-.links a{flex:none;color:var(--mute);text-decoration:none;padding:10px 12px;border-radius:9px;font-size:15px;font-weight:500}
-.links a:hover{color:var(--ink);background:var(--card)}
-.links .hire{color:#0a2a1f;background:var(--lime);font-weight:700}
-.links .hire:hover{background:#d6f78c;color:#0a2a1f}
-@media(max-width:760px){.links a:not(.hire){display:none}}
-
-.hero{background:radial-gradient(90% 80% at 85% 30%,#13573f 0,var(--bg) 62%);padding-block:clamp(40px,6vw,88px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
-@media(max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.visual{order:-1;max-width:460px;margin:0 auto;width:100%}}
-.status{display:inline-flex;align-items:center;gap:9px;font-size:15px;color:var(--mute);background:var(--card);border:1px solid var(--line);padding:7px 15px;border-radius:99px}
-.status i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(200,241,105,.2)}
-.hero h1{font-size:clamp(42px,6.2vw,72px);font-weight:800;letter-spacing:-.03em;margin-top:22px}
-.hero .role{font-size:clamp(22px,2.6vw,30px);font-weight:300;color:var(--mint);margin-top:10px}
-.hero .lede{font-size:18px;margin-top:18px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.stack{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;color:var(--mute);font-size:15px}
-.stack b{color:var(--ink);font-weight:700}
-
-.visual{position:relative;padding:24px 8px}
-.frame{position:relative;aspect-ratio:4/5;border-radius:32px;background:linear-gradient(160deg,#1a6a4e,#0d4231);border:1px solid var(--line);overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
-.frame::before{content:"";position:absolute;inset:auto -20% -30% -20%;height:70%;background:radial-gradient(closest-side,rgba(200,241,105,.35),transparent)}
-.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.ph{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;text-align:center;color:var(--mute);font-size:15px}
-.ph svg{width:58%;height:auto}
-.float{position:absolute;display:flex;align-items:center;gap:10px;background:rgba(8,45,34,.94);border:1px solid var(--line);border-radius:16px;padding:12px 16px;font-size:14px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6);animation:bob 6s ease-in-out infinite}
-.float b{display:block;font-size:15px}
-.float small{color:var(--mute);font-size:13px}
-.float .dot{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none}
-.f1{top:10%;left:-4%}
-.f2{bottom:18%;right:-4%;animation-delay:-3s}
-.code{position:absolute;bottom:-2%;left:2%;font:500 13px/1.6 "JetBrains Mono",monospace;background:#062219;border:1px solid var(--line);border-radius:14px;padding:12px 16px;color:var(--mute);box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
-.code .k{color:var(--lime)}.code .s{color:var(--mint)}
-@media(max-width:480px){.f1{left:0}.f2{right:0}.code{display:none}}
-@keyframes bob{50%{transform:translateY(-8px)}}
-
-.about{background:var(--deep)}
-.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px)}
-@media(max-width:880px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
-.about .body p{color:var(--mute)}
-.about .body p+p{margin-top:16px}
-.values{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-top:30px}
-.values div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.values b{display:block;color:var(--lime);margin-bottom:4px}
-.values span{color:var(--mute);font-size:15px}
-
-.filters{display:flex;flex-wrap:wrap;gap:8px}
-.filters button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mute);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
-.filters button[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:#0a2a1f}
-.plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;margin-top:36px}
-.proj{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:transform .2s,border-color .2s}
-.proj:hover{transform:translateY(-4px);border-color:var(--mint)}
-.proj .shot{aspect-ratio:16/8;display:block;width:100%;border-bottom:1px solid var(--line)}
-.proj .in{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1}
-.proj .tag{font-size:13px;color:var(--lime);font-weight:700}
-.proj p{color:var(--mute);font-size:15px}
-.proj .chips span{font-size:13px}
-.proj .acts{display:flex;gap:18px;margin-top:auto;padding-top:4px}
-.proj .acts a{font-weight:700;text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
-.proj .acts a:hover{text-decoration:underline}
-.proj.big{grid-column:1/-1}
-@media(min-width:920px){.proj.big{flex-direction:row}.proj.big .shot{width:56%;aspect-ratio:auto;min-height:320px;border-bottom:0;border-right:1px solid var(--line)}.proj.big .in{padding:32px;justify-content:center}.proj.big h3{font-size:28px}}
-
-.skills{background:var(--deep)}
-.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:36px}
-.layer{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
-.layer header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.layer header svg{flex:none}
-.bars{display:grid;gap:12px}
-.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:15px}
-.bar em{font-style:normal;color:var(--mute);font-size:13px}
-.bar i{grid-column:1/-1;height:7px;border-radius:9px;background:var(--deep);overflow:hidden}
-.bar i::after{content:"";display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--mint),var(--lime));border-radius:9px}
-.tools{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.tools b{margin-right:6px}
-
-
-.contact{background:linear-gradient(180deg,var(--bg),#082d22)}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px)}
-@media(max-width:880px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
-.contact h2{font-size:clamp(36px,5vw,58px)}
-.info{display:grid;gap:12px;margin-top:28px}
-.info div{display:flex;align-items:center;gap:14px;min-height:60px;padding:12px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px}
-.info small{display:block;color:var(--mute);font-size:13px}
-.info svg{flex:none;color:var(--lime)}
-.info .btn{margin-left:auto;min-height:44px;padding:0 14px;font-size:14px}
-form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
-label{display:grid;gap:6px;font-size:15px;font-weight:600}
-input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
-textarea{min-height:140px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--lime);outline-offset:1px}
-#sent{display:none;background:var(--deep);border:1px solid var(--lime);border-radius:12px;padding:14px;font-size:15px}
-#sent.on{display:block}
-
-.connect .wrap{text-align:center}
-.connect .lede{margin-left:auto;margin-right:auto}
-.socials{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:36px;text-align:left}
-.socials a{display:flex;align-items:center;gap:14px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:18px;color:var(--ink);text-decoration:none;transition:transform .2s,border-color .2s}
-.socials a:hover{transform:translateY(-3px);border-color:var(--lime)}
-.socials svg{flex:none;width:40px;height:40px;padding:9px;border-radius:12px;background:var(--deep);color:var(--lime)}
-.socials b{display:block}
-.socials small{color:var(--mute);font-size:14px}
-footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px;background:var(--deep)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
-footer a{text-decoration:none}
-
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<nav aria-label="Main">
+<nav aria-label="Main" id="top">
   <div class="wrap">
-    <a class="logo" href="#home"><span>EN</span>Elizabeth Nanjala</a>
+    <a class="logo" href="index.html"><span>EN</span>Elizabeth Nanjala</a>
     <div class="links">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#connect">Connect</a>
-      <a class="hire" href="#contact">Contact</a>
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="skills.html">Skills</a>
+      <a class="hire" href="contact.html">Contact</a>
     </div>
   </div>
 </nav>
@@ -167,13 +29,12 @@ footer a{text-decoration:none}
 <header class="hero band" id="home">
   <div class="wrap">
     <div>
-      <span class="status"><i></i>Available for full-time roles and freelance projects</span>
+      <span class="status"><i></i>Based in Nairobi, Kenya</span>
       <h1>Elizabeth Nanjala</h1>
       <p class="role">Full stack developer</p>
       <p class="lede">I design and build fast, reliable web applications end to end, from clean, accessible interfaces to secure APIs, well-modelled databases and smooth cloud deployments.</p>
       <div class="cta">
-        <a class="btn main" href="#projects">View my projects</a>
-        <a class="btn" href="#contact">Hire me</a>
+        <a class="btn main" href="projects.html">View my projects</a>
       </div>
       <div class="stack"><span><b>Frontend</b> React, JavaScript</span><span><b>Backend</b> Node.js, Express</span><span><b>Data</b> PostgreSQL, Supabase</span></div>
     </div>
@@ -184,231 +45,34 @@ footer a{text-decoration:none}
             </div>
       <div class="float f1"><span class="dot" style="background:#c8f169"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0a2a1f" stroke-width="2.4"><path d="m8 8-5 4 5 4M16 8l5 4-5 4"/></svg></span><span><b>Full stack</b><small>Frontend to backend</small></span></div>
       <div class="float f2"><span class="dot" style="background:#7ee2b8"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0a2a1f" stroke-width="2.4"><path d="M5 12l4 4 10-10"/></svg></span><span><b>Clean, tested code</b><small>Built to scale</small></span></div>
-      <div class="code"><span class="k">const</span> dev = {<br>&nbsp;&nbsp;name: <span class="s">"Elizabeth"</span>,<br>&nbsp;&nbsp;stack: <span class="s">"full"</span>,<br>&nbsp;&nbsp;hireable: <span class="k">true</span><br>}</div>
+      <div class="code"><span class="k">const</span> dev = {<br>&nbsp;&nbsp;name: <span class="s">"Elizabeth"</span>,<br>&nbsp;&nbsp;stack: <span class="s">"full"</span>,<br>&nbsp;&nbsp;builds: <span class="s">"web apps"</span><br>}</div>
     </div>
   </div>
 </header>
 
-<section class="about band" id="about">
+<section class="band">
   <div class="wrap">
-    <div>
-      <p class="kicker">About me</p>
-      <h2>A developer who owns the whole journey, from idea to production.</h2>
-    </div>
-    <div class="body">
-      <p>I'm Elizabeth Nanjala, a full stack developer who loves turning real problems into products people enjoy using. I work across the stack: shaping user experiences in the browser, designing clear APIs, modelling data, and shipping it all with automated tests and deployments.</p>
-      <p>I care about readable code, accessible design and systems that stay fast as they grow. I enjoy collaborating with designers, product teams and clients, and I'm always learning, whether that's a new framework or a better way to solve an old problem.</p>
-      <div class="values">
-        <div><b>Build</b><span>Responsive interfaces, interactive features and APIs</span></div>
-        <div><b>Ship</b><span>Deploying fast, responsive websites people can use today</span></div>
-        <div><b>Grow</b><span>Clear communication, code reviews and mentoring</span></div>
-      </div>
-    </div>
+    <p class="kicker">Featured projects</p>
+    <h2>Full stack work, live and on GitHub</h2>
+    <div class="plist" id="featured"></div>
+    <div class="more"><a class="btn" href="projects.html">See all projects</a></div>
   </div>
 </section>
 
-<section class="band" id="projects">
+<section class="next band">
   <div class="wrap">
-    <div class="head">
-      <div>
-        <p class="kicker">Projects</p>
-        <h2>Featured work</h2>
-        <p class="lede">Projects I've designed and built, with the code open on GitHub.</p>
-      </div>
-      <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
-    </div>
-    <div class="plist" id="plist"></div>
-    <p class="sample">Projects from <a href="https://github.com/Eliabethnanjala" rel="noopener">github.com/Eliabethnanjala</a>.</p>
-  </div>
-</section>
-
-<section class="skills band" id="skills">
-  <div class="wrap">
-    <p class="kicker">Skills</p>
-    <h2>Skills across the full stack</h2>
-    <p class="lede">The technologies I use most, grouped the way a request travels through an application.</p>
-    <div class="sgrid" id="sgrid"></div>
-    <div class="tools" id="tools"><b>Also comfortable with</b></div>
-  </div>
-</section>
-
-<section class="contact band" id="contact">
-  <div class="wrap">
-    <div>
-      <p class="kicker">Contact</p>
-      <h2>Let's build something great together.</h2>
-      <p class="lede">Hiring for a developer role, need a web app built, or want to collaborate? Send a message and I'll get back to you within a day.</p>
-      <div class="info">
-        <div>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          <span><small>Email</small><span id="email">elizabethnanjala658@gmail.com</span></span>
-          <button class="btn" id="copy" type="button">Copy</button>
-        </div>
-        <div>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-          <span><small>Location</small>Nairobi, Kenya · open to remote work</span>
-        </div>
-      </div>
-    </div>
-    <form id="form" novalidate>
-      <div class="row">
-        <label for="cname">Your name<input id="cname" name="cname" autocomplete="name" required></label>
-        <label for="cmail">Your email<input id="cmail" name="cmail" type="email" autocomplete="email" required></label>
-      </div>
-      <label for="ctype">I'm reaching out about
-        <select id="ctype" name="ctype">
-          <option>A full-time role</option>
-          <option>A freelance project</option>
-          <option>A collaboration</option>
-          <option>Something else</option>
-        </select>
-      </label>
-      <label for="cmsg">Message<textarea id="cmsg" name="cmsg" required></textarea></label>
-      <button class="btn main" type="submit">Send message</button>
-      <div id="sent" role="status"></div>
-    </form>
-  </div>
-</section>
-
-<section class="connect band" id="connect">
-  <div class="wrap">
-    <p class="kicker">Connect</p>
-    <h2>Find me online</h2>
-    <p class="lede">Follow my work, see my code and connect with me on the platforms below.</p>
-    <div class="socials" id="socials"></div>
+    <h2>Let's build something great together.</h2>
+    <div class="cta"><a class="btn main" href="contact.html">Get in touch</a></div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
     <span>© <span id="yr"></span> Elizabeth Nanjala · Full stack developer</span>
-    <a href="#home">Back to top ↑</a>
+    <a href="#top">Back to top ↑</a>
   </div>
 </footer>
 
-<script>
-{
-  const $ = id => document.getElementById(id);
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const chips = a => '<div class="chips">' + a.map(t => '<span>' + esc(t) + '</span>').join('') + '</div>';
-
-  // ---------- Projects: edit this list ----------
-  const projects = [
-    {big:true, t:'BookEase: salon booking app', cat:'Full stack', k:'book',
-     d:'A live booking system for Aura Salon & Spa. Clients create an account, pick one or more services, see only the times when a stylist is free, and follow their booking status in their account while the salon confirms appointments.',
-     s:['React','Node.js','Express','PostgreSQL','Supabase','Cloudflare Workers'], live:'https://bookease.elizabethnanjala658.workers.dev', code:''},
-    {t:'Voren Fashion KE: online clothing store', cat:'Full stack', k:'shop',
-     d:'A clothing store built from scratch with a mobile-friendly shop, cart, M-Pesa STK Push checkout, printable receipts and a secure admin dashboard for products, stock and orders.',
-     s:['JavaScript','PHP 8','MySQL','M-Pesa Daraja API'], live:'', code:'https://github.com/Eliabethnanjala/VOREN-FASHION.KE'},
-    {t:'Authentication login system', cat:'Web apps', k:'login',
-     d:'A login and sign-up flow that verifies a user before giving access to an application, with form validation and protected pages.',
-     s:['HTML','CSS','JavaScript'], live:'', code:'https://github.com/Eliabethnanjala/AUTHENTICATION-LOGIN-SYSTEM'},
-    {t:'Interactive image gallery', cat:'Web apps', k:'gallery',
-     d:'A responsive image gallery built to practise DOM manipulation and event handling, with interactive viewing on any screen size.',
-     s:['HTML5','CSS3','JavaScript'], live:'', code:'https://github.com/Eliabethnanjala/Image-Gallery'},
-    {t:'Fruit website', cat:'E-commerce', k:'fruit',
-     d:'A colourful fruit shop website with product sections and interactive elements built in vanilla JavaScript.',
-     s:['HTML','CSS','JavaScript'], live:'', code:'https://github.com/Eliabethnanjala/Fruit-Website'},
-    {t:'Glassmorphism login form', cat:'UI design', k:'glass',
-     d:'A login form with frosted-glass styling, layered transparency and smooth interactions in vanilla JavaScript and CSS.',
-     s:['CSS','JavaScript'], live:'', code:'https://github.com/Eliabethnanjala/Glassmorphism-Form'},
-    {t:'Neumorphic form', cat:'UI design', k:'neu',
-     d:'A soft UI web form where elements look raised from or pressed into the background, using layered shadows.',
-     s:['HTML','CSS'], live:'', code:'https://github.com/Eliabethnanjala/Neumorphic-form'},
-    {t:'Multi-coloured text animation', cat:'UI design', k:'text',
-     d:'A glowing text effect with smooth, looping colour transitions built with CSS animations and JavaScript.',
-     s:['HTML','CSS','JavaScript'], live:'', code:'https://github.com/Eliabethnanjala/Multi-colored-text-animation'}
-  ];
-
-  const shot = kind => {
-    const c2 = '#1a6a4e', L = '#c8f169', M = '#7ee2b8', W = '#f3faf6';
-    const body = {
-      shop:'<rect x="24" y="48" width="96" height="74" rx="8" fill="'+c2+'"/><rect x="132" y="48" width="96" height="74" rx="8" fill="'+c2+'"/><rect x="240" y="48" width="96" height="74" rx="8" fill="'+c2+'"/><circle cx="72" cy="85" r="18" fill="'+M+'" opacity=".7"/><rect x="160" y="70" width="40" height="34" rx="6" fill="'+M+'" opacity=".7"/><path d="M268 104l20-30 20 30Z" fill="'+M+'" opacity=".7"/><rect x="24" y="132" width="60" height="9" rx="4" fill="'+W+'" opacity=".7"/><rect x="132" y="132" width="60" height="9" rx="4" fill="'+W+'" opacity=".7"/><rect x="240" y="132" width="60" height="9" rx="4" fill="'+W+'" opacity=".7"/><rect x="24" y="148" width="36" height="9" rx="4" fill="'+L+'"/><rect x="132" y="148" width="36" height="9" rx="4" fill="'+L+'"/><rect x="240" y="148" width="36" height="9" rx="4" fill="'+L+'"/><rect x="290" y="12" width="48" height="18" rx="9" fill="'+L+'"/>',
-      board:'<rect x="24" y="46" width="96" height="120" rx="8" fill="'+c2+'"/><rect x="132" y="46" width="96" height="120" rx="8" fill="'+c2+'"/><rect x="240" y="46" width="96" height="120" rx="8" fill="'+c2+'"/><rect x="32" y="56" width="80" height="26" rx="5" fill="'+W+'" opacity=".85"/><rect x="32" y="88" width="80" height="26" rx="5" fill="'+L+'"/><rect x="140" y="56" width="80" height="26" rx="5" fill="'+W+'" opacity=".85"/><rect x="248" y="56" width="80" height="26" rx="5" fill="'+W+'" opacity=".85"/><rect x="248" y="88" width="80" height="26" rx="5" fill="'+M+'"/>',
-      chart:'<rect x="24" y="46" width="200" height="120" rx="8" fill="'+c2+'"/><path d="M36 148 L76 122 L116 130 L156 92 L208 70" stroke="'+L+'" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="236" y="46" width="100" height="56" rx="8" fill="'+c2+'"/><rect x="236" y="110" width="100" height="56" rx="8" fill="'+c2+'"/><rect x="248" y="62" width="50" height="14" rx="4" fill="'+W+'"/><rect x="248" y="126" width="70" height="14" rx="4" fill="'+M+'"/>',
-      book:'<rect x="24" y="46" width="200" height="120" rx="8" fill="'+c2+'"/>'+[0,1,2,3,4,5].map(i=>[0,1,2].map(j=>'<rect x="'+(36+i*31)+'" y="'+(60+j*34)+'" width="24" height="24" rx="5" fill="'+((i+j)%4==1?L:(i==4&&j==2?M:'#0b3b2c'))+'"/>').join('')).join('')+'<rect x="236" y="46" width="100" height="26" rx="13" fill="'+M+'"/><rect x="236" y="80" width="100" height="26" rx="13" fill="#0b3b2c"/><rect x="236" y="114" width="100" height="26" rx="13" fill="#0b3b2c"/><rect x="236" y="146" width="100" height="20" rx="10" fill="'+L+'"/>',
-      login:'<rect x="110" y="46" width="140" height="124" rx="10" fill="'+c2+'"/><circle cx="180" cy="70" r="12" fill="'+M+'"/><rect x="126" y="92" width="108" height="16" rx="5" fill="#062219"/><rect x="126" y="114" width="108" height="16" rx="5" fill="#062219"/><rect x="126" y="140" width="108" height="18" rx="6" fill="'+L+'"/>',
-      glass:'<circle cx="120" cy="80" r="44" fill="'+L+'" opacity=".8"/><circle cx="250" cy="140" r="38" fill="'+M+'" opacity=".8"/><rect x="110" y="50" width="140" height="118" rx="14" fill="'+W+'" opacity=".18" stroke="'+W+'" stroke-opacity=".5"/><rect x="128" y="78" width="104" height="14" rx="5" fill="'+W+'" opacity=".35"/><rect x="128" y="100" width="104" height="14" rx="5" fill="'+W+'" opacity=".35"/><rect x="128" y="130" width="104" height="18" rx="6" fill="'+W+'" opacity=".8"/>',
-      neu:'<rect x="96" y="48" width="168" height="120" rx="18" fill="#11513c" stroke="#1d6a50"/><rect x="116" y="70" width="128" height="18" rx="9" fill="#0b3b2c"/><rect x="116" y="98" width="128" height="18" rx="9" fill="#0b3b2c"/><rect x="146" y="130" width="68" height="22" rx="11" fill="#1a6a4e" stroke="'+M+'" stroke-opacity=".5"/>',
-      gallery:'<rect x="24" y="46" width="100" height="56" rx="6" fill="'+M+'" opacity=".8"/><rect x="130" y="46" width="100" height="56" rx="6" fill="'+L+'" opacity=".8"/><rect x="236" y="46" width="100" height="56" rx="6" fill="'+c2+'"/><rect x="24" y="108" width="100" height="56" rx="6" fill="'+c2+'"/><rect x="130" y="108" width="100" height="56" rx="6" fill="'+M+'" opacity=".6"/><rect x="236" y="108" width="100" height="56" rx="6" fill="'+L+'" opacity=".6"/><path d="M246 94l20-24 16 16 10-10 20 18Z" fill="#0b3b2c" opacity=".6"/>',
-      fruit:'<circle cx="80" cy="104" r="34" fill="#ff7b72"/><path d="M80 70c4-10 12-14 20-14-2 8-8 14-20 14Z" fill="'+L+'"/><circle cx="170" cy="110" r="30" fill="#f5b041"/><circle cx="256" cy="104" r="34" fill="'+L+'"/><rect x="40" y="150" width="80" height="12" rx="6" fill="'+W+'" opacity=".7"/><rect x="236" y="14" width="100" height="10" rx="5" fill="'+M+'"/>',
-      text:'<text x="180" y="118" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="46"><tspan fill="'+L+'">Hel</tspan><tspan fill="'+M+'">lo</tspan><tspan fill="#ff7b72"> W</tspan><tspan fill="#f5d76e">orld</tspan></text>',
-      api:'<rect x="24" y="46" width="312" height="120" rx="8" fill="#062219"/><g font-family="JetBrains Mono,monospace" font-size="13"><text x="40" y="74" fill="'+L+'">GET</text><text x="80" y="74" fill="'+W+'">/api/bookings</text><text x="270" y="74" fill="'+M+'">200</text><text x="40" y="102" fill="'+L+'">POST</text><text x="88" y="102" fill="'+W+'">/api/bookings</text><text x="270" y="102" fill="'+M+'">201</text><text x="40" y="130" fill="'+L+'">PATCH</text><text x="96" y="130" fill="'+W+'">/api/users/:id</text><text x="270" y="130" fill="'+M+'">200</text></g>'
-    }[kind];
-    return '<svg class="shot" viewBox="0 0 360 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="360" height="180" fill="#11513c"/><rect width="360" height="34" fill="#082d22"/><circle cx="18" cy="17" r="5" fill="#ff7b72"/><circle cx="34" cy="17" r="5" fill="#f5d76e"/><circle cx="50" cy="17" r="5" fill="#7ee2b8"/><rect x="70" y="10" width="140" height="14" rx="7" fill="#104a37"/>' + body + '</svg>';
-  };
-
-  const cats = ['All', ...new Set(projects.map(p => p.cat))];
-  let cur = 'All';
-  const drawProjects = () => {
-    $('filters').innerHTML = cats.map(c => '<button type="button" data-c="' + esc(c) + '" aria-pressed="' + (c === cur) + '">' + esc(c) + '</button>').join('');
-    $('plist').innerHTML = projects.filter(p => cur === 'All' || p.cat === cur).map(p =>
-      '<article class="proj' + (p.big && cur === 'All' ? ' big' : '') + '">' + shot(p.k) +
-      '<div class="in"><span class="tag">' + esc(p.cat) + '</span><h3>' + esc(p.t) + '</h3><p>' + esc(p.d) + '</p>' + chips(p.s) +
-      '<div class="acts">' + (p.live ? '<a href="' + esc(p.live) + '" rel="noopener">Visit live site →</a>' : '') + (p.code ? '<a href="' + esc(p.code) + '" rel="noopener">View code on GitHub →</a>' : '') + '</div></div></article>'
-    ).join('');
-  };
-  $('filters').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cur = b.dataset.c; drawProjects(); } });
-  drawProjects();
-
-  // ---------- Skills ----------
-  const icons = {
-    front:'<svg width="38" height="38" viewBox="0 0 36 36"><rect x="3" y="6" width="30" height="24" rx="4" fill="#7ee2b8"/><rect x="3" y="6" width="30" height="6" rx="3" fill="#4fb98f"/><path d="m14 17-4 4 4 4M22 17l4 4-4 4" stroke="#0a2a1f" stroke-width="2.2" fill="none"/></svg>',
-    back:'<svg width="38" height="38" viewBox="0 0 36 36"><rect x="5" y="5" width="26" height="11" rx="3" fill="#1a6a4e" stroke="#7ee2b8"/><rect x="5" y="20" width="26" height="11" rx="3" fill="#1a6a4e" stroke="#7ee2b8"/><circle cx="11" cy="10.5" r="2" fill="#c8f169"/><circle cx="11" cy="25.5" r="2" fill="#c8f169"/></svg>',
-    data:'<svg width="38" height="38" viewBox="0 0 36 36"><ellipse cx="18" cy="9" rx="12" ry="5" fill="#e0fa9e"/><path d="M6 9v18c0 2.8 5.4 5 12 5s12-2.2 12-5V9c0 2.8-5.4 5-12 5S6 11.8 6 9Z" fill="#c8f169"/><path d="M6 18c0 2.8 5.4 5 12 5s12-2.2 12-5" stroke="#e0fa9e" fill="none"/></svg>',
-    ops:'<svg width="38" height="38" viewBox="0 0 36 36"><path d="M10 27a7 7 0 0 1-.6-14 9 9 0 0 1 17.3 2.2A6 6 0 0 1 26 27Z" fill="#7ee2b8"/><path d="m15 20 3-3 3 3M18 17v7" stroke="#0a2a1f" stroke-width="2.2" fill="none"/></svg>'
-  };
-  const lvl = {3:['Advanced','92%'],2:['Proficient','72%'],1:['Learning','40%']};
-  const skills = [
-    {k:'front', t:'Frontend', s:[['React',2],['JavaScript and the DOM',3],['HTML5 and CSS3',3],['Bootstrap and responsive design',3]]},
-    {k:'back', t:'Backend', s:[['Node.js',2],['Express.js',2],['PHP',2],['REST APIs',2],['Authentication',2],['M-Pesa payments',2]]},
-    {k:'data', t:'Databases', s:[['PostgreSQL',2],['Supabase',2],['MySQL',2]]},
-    {k:'ops', t:'Tools and deployment', s:[['Git and GitHub',3],['Cloudflare Workers',2],['VS Code',3]]}
-  ];
-  $('sgrid').innerHTML = skills.map(x =>
-    '<article class="layer"><header>' + icons[x.k] + '<h3>' + esc(x.t) + '</h3></header><div class="bars">' +
-    x.s.map(([n, l]) => '<div class="bar"><span>' + esc(n) + '</span><em>' + lvl[l][0] + '</em><i style="--w:' + lvl[l][1] + '"></i></div>').join('') +
-    '</div></article>').join('');
-  $('tools').insertAdjacentHTML('beforeend', '<div class="chips">' + ['Glassmorphism','Neumorphism','CSS animations','UI design','Figma'].map(t => '<span>' + esc(t) + '</span>').join('') + '</div>');
-
-  // ---------- Connect: edit links ----------
-  const so = {
-    gh:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>',
-    li:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4V9.5Z"/></svg>',
-    x:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8Zm-1.1 16.2h1.7L7.4 4.7H5.6Z"/></svg>',
-    live:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
-    dev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-1.5ZM8 7h6M8 11h8"/></svg>'
-  };
-  const socials = [
-    {i:'gh', n:'GitHub', h:'@Eliabethnanjala', u:'https://github.com/Eliabethnanjala'},
-    {i:'li', n:'LinkedIn', h:'Connect professionally', u:'https://www.linkedin.com/in/elizabeth-nanjala-86a055365'},
-    {i:'live', n:'BookEase', h:'See my live project', u:'https://bookease.elizabethnanjala658.workers.dev'}
-  ];
-  $('socials').innerHTML = socials.map(s =>
-    '<a href="' + esc(s.u) + '" rel="noopener">' + so[s.i] + '<span><b>' + esc(s.n) + '</b><small>' + esc(s.h) + '</small></span></a>'
-  ).join('');
-
-  // ---------- Contact ----------
-  $('yr').textContent = new Date().getFullYear();
-  const copy = $('copy');
-  copy.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText($('email').textContent); copy.textContent = 'Copied'; }
-    catch (e) { copy.textContent = 'Select to copy'; }
-    setTimeout(() => copy.textContent = 'Copy', 1800);
-  });
-
-  $('form').addEventListener('submit', e => {
-    e.preventDefault();
-    const f = e.target, out = $('sent');
-    if (!f.checkValidity()) { out.textContent = 'Please fill in your name, a valid email and a message.'; out.classList.add('on'); return; }
-    const to = $('email').textContent;
-    const subj = encodeURIComponent($('ctype').value + ' from ' + $('cname').value);
-    const body = encodeURIComponent($('cmsg').value + '\n\n' + $('cname').value + ' (' + $('cmail').value + ')');
-    out.innerHTML = 'Thanks! Your message is ready. <a href="mailto:' + esc(to) + '?subject=' + subj + '&body=' + body + '">Open it in your email app</a> to send it, or write to ' + esc(to) + ' directly.';
-    out.classList.add('on');
-  });
-}
-</script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script src="main.js"></script>
 </body>
 </html>
